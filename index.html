@@ -435,22 +435,26 @@
             <div class="section-header">ENGAGEMENT PARTY VENUE</div>
             <a href="https://maps.app.goo.gl/3i2yuijAthFgmnDH9?g_st=aw" target="_blank" class="btn-gold" style="background-color: #ffffff; color: var(--text-dark); border: 1px solid var(--border-gold);">Open in Maps 📍</a>
 
-            <!-- Guestbook Section -->
-            <div class="guestbook-section">
-                <div class="guestbook-title">GUESTBOOK</div>
-                
-                <div id="successBanner" class="success-banner">Thank you! Your wish has been saved.</div>
-
-                <form id="wishesForm">
-                    <input type="text" id="guestName" class="form-input" placeholder="Enter your name*" required>
-                    <textarea id="guestWish" class="form-textarea" rows="3" placeholder="Enter your wishes*" required></textarea>
-                    <button type="submit" class="btn-gold">SEND WISHES</button>
-                </form>
-
-                <div id="messagesList" class="messages-list"></div>
-            </div>
-        </div>
-    </div>
+           <!-- Guestbook Section (Disqus) -->
+<div class="guestbook-section">
+    <div class="guestbook-title">GUESTBOOK</div>
+    
+    <!-- صندوق تعليقات ورسائل Disqus للجميع -->
+    <div id="disqus_thread"></div>
+    <script>
+        var disqus_config = function () {
+            this.page.url = window.location.href;  
+            this.page.identifier = window.location.pathname; 
+        };
+        (function() { 
+            var d = document, s = d.createElement('script');
+            s.src = 'https://the-engagement-of-abdelrahman-sama.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+        })();
+    </script>
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+</div>
 
     <script>
         function launchPetals() {
