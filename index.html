@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ENGAGEMENT OF Abdelrahman & Sama</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti Library for Flower Petals -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #faf5f3;
+            --primary-rose: #d88a8a;
+            --gold-accent: #c5a059;
+            --text-dark: #4a3e3d;
+            --text-muted: #8c7b7a;
+            --border-gold: #e2c992;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(216, 138, 138, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(197, 160, 89, 0.1) 0%, transparent 40%);
+        }
+
+        /* 1. Envelope Cover Screen */
+        #envelope-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #faf5f3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .envelope-card {
+            width: 330px;
+            height: 230px;
+            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 15px 35px rgba(216, 138, 138, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .envelope-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .envelope-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: var(--primary-rose);
+        }
+
+        .btn-open {
+            margin-top: 15px;
+            background-color: var(--primary-rose);
+            color: #ffffff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(216, 138, 138, 0.3);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.05);
+            background-color: #c77777;
+        }
+
+        /* 2. Main Invitation */
+        #main-content {
+            opacity: 0;
+            display: none;
+            transition: opacity 1s ease;
+        }
+
+        #main-content.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        .invitation-card {
+            max-width: 480px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #f2e6df;
+        }
+
+        .header-title {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .couple-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: var(--primary-rose);
+            line-height: 1.2;
+            margin: 10px 0;
+        }
+
+        .couple-names span {
+            display: block;
+            font-size: 2.2rem;
+            color: var(--gold-accent);
+            margin: -5px 0;
+        }
+
+        .section-header {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-accent);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin: 30px 0 15px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            padding: 0 15px;
+        }
+
+        .announcement-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .role-title {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Photo Gallery - صورتين فقط (يمين وشمال) */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f2e6df;
+        }
+
+        .date-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            font-family: 'Cinzel', serif;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .date-display .day-num {
+            font-size: 2rem;
+            color: var(--primary-rose);
+            border-left: 1px solid var(--border-gold);
+            border-right: 1px solid var(--border-gold);
+            padding: 0 15px;
+        }
+
+        .party-time-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--primary-rose);
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        /* Calendar Card & Heart Shape */
+        .calendar-card {
+            border: 1px solid var(--border-gold);
+            border-radius: 15px;
+            padding: 20px 15px;
+            background: rgba(255, 255, 255, 0.6);
+            margin: 20px 0;
+        }
+
+        .calendar-month {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .calendar-grid .day-name {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .calendar-grid .day {
+            padding: 8px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calendar-grid .day.heart-active {
+            color: #ffffff;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        .calendar-grid .day.heart-active::before {
+            content: "";
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background-color: var(--primary-rose);
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+            transform: scale(1.1);
+            z-index: -1;
+        }
+
+        .btn-gold {
+            background-color: var(--primary-rose);
+            color: #ffffff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 0;
+            width: 100%;
+        }
+
+        /* Guestbook Section */
+        .guestbook-section {
+            border-top: 1px solid #f0e0d6;
+            padding-top: 25px;
+            text-align: left;
+        }
+
+        .guestbook-title {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            color: var(--gold-accent);
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ebd8cb;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            background-color: #fdfbfb;
+            outline: none;
+        }
+
+        .messages-list {
+            margin-top: 20px;
+        }
+
+        .message-item {
+            background: #faf5f3;
+            border-left: 3px solid var(--primary-rose);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .message-author {
+            font-weight: 600;
+            color: var(--primary-rose);
+            font-size: 0.85rem;
+            margin-bottom: 3px;
+        }
+
+        .message-text {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        .success-banner {
+            background-color: #fcebeb;
+            color: var(--primary-rose);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-bottom: 12px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. شاشة الكارت الخارجي -->
+    <div id="envelope-screen">
+        <div class="envelope-card">
+            <div class="envelope-title">THE ENGAGEMENT OF</div>
+            <div class="envelope-names">Abdelrahman & Sama</div>
+            <button class="btn-open" onclick="openInvitation()">OPEN</button>
+        </div>
+    </div>
+
+    <!-- 2. محتوى الدعوة الداخلية -->
+    <div id="main-content">
+        <div class="invitation-card">
+            <div class="header-title">THE ENGAGEMENT OF</div>
+            
+            <div class="couple-names">
+                Abdelrahman
+                <span>&</span>
+                Sama
+            </div>
+
+            <div class="section-header">ENGAGEMENT CEREMONY INFO</div>
+            
+            <p class="announcement-text">WE JOYFULLY ANNOUNCE<br>THE ENGAGEMENT:</p>
+
+            <div class="couple-names" style="font-size: 2.8rem;">Abdelrahman</div>
+            <div class="role-title">GROOM</div>
+            
+            <div style="font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--gold-accent); margin: 5px 0;">&</div>
+            
+            <div class="couple-names" style="font-size: 2.8rem;">Sama</div>
+            <div class="role-title">BRIDE</div>
+
+            <!-- Photo Gallery (صورتين فقط) -->
+            <div class="section-header">PHOTO GALLERY</div>
+            <div class="photo-gallery">
+                <img src="images/3.jfif" alt="Left Photo">
+                <img src="images/2.jfif" alt="Right Photo">
+            </div>
+
+            <!-- Engagement Party Info -->
+            <div class="section-header">ENGAGEMENT PARTY INFO</div>
+            <p style="font-size: 0.8rem; letter-spacing: 1px; color: var(--text-muted);">THE ENGAGEMENT PARTY WILL TAKE PLACE AT:</p>
+            
+            <div class="date-display">
+                <span>FRIDAY</span>
+                <span class="day-num">28</span>
+                <span>AUGUST</span>
+            </div>
+            <div style="font-family: 'Cinzel', serif; color: var(--gold-accent); font-weight: 600;">2026</div>
+
+            <div class="party-time-text">8:00 PM - 12:00 AM</div>
+
+            <!-- Calendar -->
+            <div class="calendar-card">
+                <div class="calendar-month">August 2026</div>
+                <div class="calendar-grid">
+                    <div class="day-name">Mo</div><div class="day-name">Tu</div><div class="day-name">We</div>
+                    <div class="day-name">Th</div><div class="day-name">Fr</div><div class="day-name">Sa</div><div class="day-name">Su</div>
+                    
+                    <div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div><div class="day">1</div><div class="day">2</div>
+                    <div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div>
+                    <div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div>
+                    <div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div>
+                    <div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div>
+                    
+                    <div class="day heart-active">28</div>
+                    
+                    <div class="day">29</div><div class="day">30</div>
+                    <div class="day">31</div>
+                </div>
+            </div>
+
+            <button class="btn-gold" onclick="alert('Event added to Calendar!')">CONFIRM ATTENDANCE</button>
+
+            <!-- Location -->
+            <div class="section-header">ENGAGEMENT PARTY VENUE</div>
+            <a href="https://maps.app.goo.gl/3i2yuijAthFgmnDH9?g_st=aw" target="_blank" class="btn-gold" style="background-color: #ffffff; color: var(--text-dark); border: 1px solid var(--border-gold);">Open in Maps 📍</a>
+
+            <!-- Guestbook Section -->
+            <div class="guestbook-section">
+                <div class="guestbook-title">GUESTBOOK</div>
+                
+                <div id="successBanner" class="success-banner">Thank you! Your wish has been saved.</div>
+
+                <form id="wishesForm">
+                    <input type="text" id="guestName" class="form-input" placeholder="Enter your name*" required>
+                    <textarea id="guestWish" class="form-textarea" rows="3" placeholder="Enter your wishes*" required></textarea>
+                    <button type="submit" class="btn-gold">SEND WISHES</button>
+                </form>
+
+                <div id="messagesList" class="messages-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function launchPetals() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#e88a93', '#f2b6ba', '#d88a8a', '#e2c992', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#e88a93', '#f2b6ba', '#d88a8a', '#e2c992', '#ffffff']
+                });
+
+                if (Date.now() < animationEnd) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+
+        function openInvitation() {
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            launchPetals();
+
+            envelopeScreen.style.opacity = '0';
+            setTimeout(() => {
+                envelopeScreen.style.display = 'none';
+                mainContent.classList.add('visible');
+            }, 800);
+        }
+
+        const wishesForm = document.getElementById('wishesForm');
+        const messagesList = document.getElementById('messagesList');
+        const successBanner = document.getElementById('successBanner');
+
+        function loadSavedWishes() {
+            const savedWishes = JSON.parse(localStorage.getItem('wedding_wishes_abdelrahman_sama')) || [];
+            messagesList.innerHTML = '';
+            savedWishes.forEach(wish => {
+                renderWish(wish.name, wish.text);
+            });
+        }
+
+        function renderWish(name, text) {
+            const item = document.createElement('div');
+            item.className = 'message-item';
+            item.innerHTML = `
+                <div class="message-author">${escapeHtml(name)}</div>
+                <div class="message-text">${escapeHtml(text)}</div>
+            `;
+            messagesList.prepend(item);
+        }
+
+        function escapeHtml(string) {
+            return String(string).replace(/[&<>"']/g, function (s) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[s];
+            });
+        }
+
+        wishesForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const text = document.getElementById('guestWish').value.trim();
+
+            if (name && text) {
+                const savedWishes = JSON.parse(localStorage.getItem('wedding_wishes_abdelrahman_sama')) || [];
+                savedWishes.push({ name, text });
+                localStorage.setItem('wedding_wishes_abdelrahman_sama', JSON.stringify(savedWishes));
+
+                renderWish(name, text);
+
+                successBanner.style.display = 'block';
+                setTimeout(() => {
+                    successBanner.style.display = 'none';
+                }, 3000);
+
+                wishesForm.reset();
+            }
+        });
+
+        loadSavedWishes();
+    </script>
+</body>
+</html>
